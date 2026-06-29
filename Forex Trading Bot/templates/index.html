@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>FOREX AI PRO V3.7</title>
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <!-- Refresh signals every 60 seconds -->
+    <meta http-equiv="refresh" content="60">
+
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+
+<body>
+
+
+   
+<div class="container">
+
+
+    <h1>
+        🤖 FOREX AI TRADING SIGNAL
+    </h1>
+
+
+    <h3>
+        AI and Machine Learning Project
+    </h3>
+
+
+    <!-- LIVE CLOCK -->
+    <div id="clock">
+        Loading time...
+    </div>
+
+
+    <!-- SIGNAL CARDS -->
+
+    <div class="cards">
+
+
+        {% for item in signals %}
+
+
+        <div class="card {{ item.color }}">
+
+
+            <h2>
+                {{ item.pair }}
+            </h2>
+
+
+            <p>
+                💲 Price:
+                {{ item.price }}
+            </p>
+
+
+            <p>
+                📈 AI Confidence:
+                {{ item.confidence }}%
+            </p>
+
+
+            <!-- Confidence Bar -->
+
+            <div class="progress">
+
+                <div class="progress-bar"
+                     style="width: {{ item.confidence }}%;">
+                </div>
+
+            </div>
+
+
+            <p>
+                🟢 UP Probability:
+                {{ item.up }}%
+            </p>
+
+
+            <p>
+                🔴 DOWN Probability:
+                {{ item.down }}%
+            </p>
+
+
+            <h3>
+                {{ item.signal }}
+            </h3>
+
+
+            <p class="mode">
+                {{ item.mode }}
+            </p>
+
+{% if item.show_times %}
+            <hr>
+
+
+            <p>
+                ⏰ Entry:
+                {{ item.entry }}
+            </p>
+
+
+            <p>
+                1️⃣ Gale:
+                {{ item.gale1 }}
+            </p>
+
+
+            <p>
+                2️⃣ Gale:
+                {{ item.gale2 }}
+            </p>
+
+{% endif %}
+        </div>
+
+
+        {% endfor %}
+
+
+    </div>
+
+
+</div>
+
+
+<!-- LIVE CLOCK SCRIPT -->
+
+<script>
+
+
+
+function updateClock()
+{
+    let now = new Date();
+
+
+    let options =
+    {
+        year: "numeric",
+        month: "long",
+        day: "numeric",
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit"
+    };
+
+
+    document.getElementById("clock").innerHTML =
+        now.toLocaleString(
+            "en-US",
+            options
+        );
+}
+
+
+// Update every second
+
+setInterval(
+    updateClock,
+    1000
+);
+
+
+// Run immediately
+
+updateClock();
+
+</script>
+
+
+</body>
+
+</html>
